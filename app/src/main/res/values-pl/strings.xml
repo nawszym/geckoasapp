@@ -66,6 +66,7 @@
     <string name="editor_ua_mobile">Mobile</string>
     <string name="editor_ua_custom">Własny</string>
     <string name="editor_ua_custom_label">Własny User-Agent</string>
+    <string name="editor_page_zoom_label">Skalowanie strony</string>
     <string name="editor_isolated_title">Izolowane dane</string>
     <string name="editor_isolated_subtitle">Osobne pliki cookie dla tej aplikacji zamiast współdzielenia kontenera</string>
     <string name="editor_external_title">Otwieraj inne strony w aplikacjach</string>
@@ -90,6 +91,7 @@
     <string name="manage_dynamic_colors_title">Dynamiczne kolory</string>
     <string name="manage_dynamic_colors_subtitle">Dopasuj paletę do tapety (Material You)</string>
     <string name="manage_default_ua_label">Domyślny User-Agent dla nowych apek</string>
+    <string name="manage_default_zoom_label">Domyślne skalowanie dla nowych apek</string>
     <string name="manage_default_external_title">Otwieraj linki zewnętrzne w aplikacjach</string>
     <string name="manage_default_external_subtitle">Domyślne ustawienie dla nowo tworzonych web-apek</string>
     <string name="manage_section_containers">Kontenery</string>
@@ -156,6 +158,9 @@
     <string name="webapp_hide_toolbar">Ukryj pasek narzędzi</string>
     <string name="webapp_show_toolbar">Pokaż pasek narzędzi</string>
     <string name="webapp_switch_ua">Zmień User-Agent</string>
+    <string name="webapp_zoom_out">Pomniejsz stronę</string>
+    <string name="webapp_zoom_in">Powiększ stronę</string>
+    <string name="webapp_zoom_reset">Resetuj skalowanie do 100%</string>
     <string name="webapp_find_in_page">Znajdź na stronie</string>
     <string name="webapp_find_prev">Poprzednie wystąpienie</string>
     <string name="webapp_find_next">Następne wystąpienie</string>

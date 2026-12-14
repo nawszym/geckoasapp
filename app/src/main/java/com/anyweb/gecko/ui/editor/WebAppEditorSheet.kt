@@ -18,10 +18,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -40,6 +42,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -56,6 +59,7 @@ import com.anyweb.gecko.R
 import com.anyweb.gecko.data.db.ContainerEntity
 import com.anyweb.gecko.data.db.UserAgentMode
 import com.anyweb.gecko.data.db.WebAppEntity
+import com.anyweb.gecko.data.prefs.AppPreferences
 import com.anyweb.gecko.data.repo.WebAppRepository
 import com.anyweb.gecko.ui.components.WebAppIcon
 import com.anyweb.gecko.util.IconFetcher
@@ -71,6 +75,7 @@ fun WebAppEditorSheet(
     initialUrl: String = "",
     defaultUserAgent: UserAgentMode = UserAgentMode.DESKTOP,
     defaultAllowExternalLinks: Boolean = true,
+    defaultPageZoomPercent: Int = 100,
     onDismiss: () -> Unit,
     onSave: (WebAppEntity) -> Unit,
 ) {
@@ -98,6 +103,9 @@ fun WebAppEditorSheet(
     }
     var immersive by remember(initial?.id) { mutableStateOf(initial?.isFullscreen ?: false) }
     var keepScreenOn by remember(initial?.id) { mutableStateOf(initial?.keepScreenOn ?: false) }
+    var pageZoomPercent by remember(initial?.id) {
+        mutableIntStateOf((initial?.pageZoomPercent ?: defaultPageZoomPercent).coerceIn(AppPreferences.MIN_ZOOM, AppPreferences.MAX_ZOOM))
+    }
     var customCss by remember(initial?.id) { mutableStateOf(initial?.customCss.orEmpty()) }
     var customJs by remember(initial?.id) { mutableStateOf(initial?.customJs.orEmpty()) }
     var nameError by remember { mutableStateOf(false) }
@@ -157,6 +165,7 @@ fun WebAppEditorSheet(
                 allowExternalLinks = allowExternalLinks,
                 isFullscreen = immersive,
                 keepScreenOn = keepScreenOn,
+                pageZoomPercent = pageZoomPercent,
                 customCss = customCss,
                 customJs = customJs,
             ),
@@ -331,6 +340,53 @@ fun WebAppEditorSheet(
                         label = { Text(stringResource(R.string.editor_ua_custom_label)) },
                         singleLine = true,
                     )
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.editor_page_zoom_label),
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.weight(1f),
+                    )
+                    IconButton(
+                        onClick = {
+                            pageZoomPercent = (pageZoomPercent - AppPreferences.ZOOM_STEP)
+                                .coerceAtLeast(AppPreferences.MIN_ZOOM)
+                        },
+                        enabled = pageZoomPercent > AppPreferences.MIN_ZOOM,
+                    ) {
+                        Icon(Icons.Rounded.Remove, contentDescription = stringResource(R.string.webapp_zoom_out))
+                    }
+                    Text(
+                        text = "$pageZoomPercent%",
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    IconButton(
+                        onClick = {
+                            pageZoomPercent = (pageZoomPercent + AppPreferences.ZOOM_STEP)
+                                .coerceAtMost(AppPreferences.MAX_ZOOM)
+                        },
+                        enabled = pageZoomPercent < AppPreferences.MAX_ZOOM,
+                    ) {
+                        Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.webapp_zoom_in))
+                    }
+                }
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    listOf(75, 85, 100, 115, 125, 150).forEach { preset ->
+                        FilterChip(
+                            selected = pageZoomPercent == preset,
+                            onClick = { pageZoomPercent = preset },
+                            label = { Text("$preset%") },
+                        )
+                    }
                 }
             }
 

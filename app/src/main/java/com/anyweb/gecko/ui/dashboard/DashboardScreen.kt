@@ -144,6 +144,7 @@ fun DashboardScreen(
             initialUrl = if (editorApp == null) draftUrl else "",
             defaultUserAgent = state.settings.defaultUserAgent,
             defaultAllowExternalLinks = state.settings.defaultAllowExternalLinks,
+            defaultPageZoomPercent = state.settings.defaultPageZoomPercent,
             onDismiss = {
                 editorVisible = false
                 editorApp = null

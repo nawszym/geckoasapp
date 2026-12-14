@@ -3,6 +3,7 @@ package com.anyweb.gecko.data.prefs
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.anyweb.gecko.data.db.UserAgentMode
@@ -26,6 +27,7 @@ data class AppSettings(
     val dynamicColor: Boolean = false,
     val defaultUserAgent: UserAgentMode = UserAgentMode.DESKTOP,
     val defaultAllowExternalLinks: Boolean = true,
+    val defaultPageZoomPercent: Int = 100,
     val dashboardSort: DashboardSort = DashboardSort.CUSTOM,
 )
 
@@ -44,6 +46,7 @@ class AppPreferences(private val context: Context) {
                 ?.takeIf { it != UserAgentMode.CUSTOM }
                 ?: UserAgentMode.DESKTOP,
             defaultAllowExternalLinks = prefs[KEY_DEFAULT_EXTERNAL_LINKS] ?: true,
+            defaultPageZoomPercent = (prefs[KEY_DEFAULT_ZOOM] ?: 100).coerceIn(MIN_ZOOM, MAX_ZOOM),
             dashboardSort = prefs[KEY_DASHBOARD_SORT]
                 ?.let { runCatching { DashboardSort.valueOf(it) }.getOrNull() }
                 ?: DashboardSort.CUSTOM,
@@ -67,15 +70,24 @@ class AppPreferences(private val context: Context) {
         context.settingsDataStore.edit { it[KEY_DEFAULT_EXTERNAL_LINKS] = enabled }
     }
 
+    suspend fun setDefaultPageZoomPercent(percent: Int) {
+        context.settingsDataStore.edit { it[KEY_DEFAULT_ZOOM] = percent.coerceIn(MIN_ZOOM, MAX_ZOOM) }
+    }
+
     suspend fun setDashboardSort(sort: DashboardSort) {
         context.settingsDataStore.edit { it[KEY_DASHBOARD_SORT] = sort.name }
     }
 
-    private companion object {
-        val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
-        val KEY_DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
-        val KEY_DEFAULT_UA = stringPreferencesKey("default_user_agent")
-        val KEY_DEFAULT_EXTERNAL_LINKS = booleanPreferencesKey("default_allow_external_links")
-        val KEY_DASHBOARD_SORT = stringPreferencesKey("dashboard_sort")
+    companion object {
+        const val MIN_ZOOM = 50
+        const val MAX_ZOOM = 200
+        const val ZOOM_STEP = 5
+
+        private val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
+        private val KEY_DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
+        private val KEY_DEFAULT_UA = stringPreferencesKey("default_user_agent")
+        private val KEY_DEFAULT_EXTERNAL_LINKS = booleanPreferencesKey("default_allow_external_links")
+        private val KEY_DEFAULT_ZOOM = intPreferencesKey("default_page_zoom")
+        private val KEY_DASHBOARD_SORT = stringPreferencesKey("dashboard_sort")
     }
 }

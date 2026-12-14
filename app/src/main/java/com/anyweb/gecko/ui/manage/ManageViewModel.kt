@@ -231,6 +231,10 @@ class ManageViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch { preferences.setDefaultAllowExternalLinks(enabled) }
     }
 
+    fun setDefaultPageZoomPercent(percent: Int) {
+        viewModelScope.launch { preferences.setDefaultPageZoomPercent(percent) }
+    }
+
     fun exportBackup(uri: Uri, onResult: (Boolean) -> Unit) {
         viewModelScope.launch {
             val success = runCatching {

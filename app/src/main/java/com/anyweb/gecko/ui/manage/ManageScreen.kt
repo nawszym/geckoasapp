@@ -10,6 +10,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,6 +38,7 @@ import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -46,6 +48,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -83,6 +86,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.anyweb.gecko.R
 import com.anyweb.gecko.data.db.ContainerEntity
 import com.anyweb.gecko.data.db.UserAgentMode
+import com.anyweb.gecko.data.prefs.AppPreferences
 import com.anyweb.gecko.data.prefs.ThemeMode
 import com.anyweb.gecko.engine.AddonManager
 import com.anyweb.gecko.engine.AddonPrompts
@@ -304,6 +308,55 @@ fun ManageScreen(
                                                 ),
                                             )
                                         },
+                                    )
+                                }
+                            }
+                        }
+
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    stringResource(R.string.manage_default_zoom_label),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                IconButton(
+                                    onClick = {
+                                        viewModel.setDefaultPageZoomPercent(
+                                            settings.defaultPageZoomPercent - AppPreferences.ZOOM_STEP,
+                                        )
+                                    },
+                                    enabled = settings.defaultPageZoomPercent > AppPreferences.MIN_ZOOM,
+                                ) {
+                                    Icon(Icons.Rounded.Remove, contentDescription = stringResource(R.string.webapp_zoom_out))
+                                }
+                                Text(
+                                    text = "${settings.defaultPageZoomPercent}%",
+                                    style = MaterialTheme.typography.titleSmall,
+                                )
+                                IconButton(
+                                    onClick = {
+                                        viewModel.setDefaultPageZoomPercent(
+                                            settings.defaultPageZoomPercent + AppPreferences.ZOOM_STEP,
+                                        )
+                                    },
+                                    enabled = settings.defaultPageZoomPercent < AppPreferences.MAX_ZOOM,
+                                ) {
+                                    Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.webapp_zoom_in))
+                                }
+                            }
+                            Row(
+                                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                listOf(85, 100, 115, 125, 150).forEach { preset ->
+                                    FilterChip(
+                                        selected = settings.defaultPageZoomPercent == preset,
+                                        onClick = { viewModel.setDefaultPageZoomPercent(preset) },
+                                        label = { Text("$preset%") },
                                     )
                                 }
                             }

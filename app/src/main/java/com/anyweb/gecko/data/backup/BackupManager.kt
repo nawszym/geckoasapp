@@ -59,6 +59,7 @@ class BackupManager(
                         put("isFullscreen", app.isFullscreen)
                         put("keepScreenOn", app.keepScreenOn)
                         put("allowExternalLinks", app.allowExternalLinks)
+                        put("pageZoomPercent", app.pageZoomPercent)
                         put("customCss", app.customCss)
                         put("customJs", app.customJs)
                         put("sortOrder", app.sortOrder)
@@ -114,6 +115,7 @@ class BackupManager(
                 isFullscreen = item.optBoolean("isFullscreen", false),
                 keepScreenOn = item.optBoolean("keepScreenOn", false),
                 allowExternalLinks = item.optBoolean("allowExternalLinks", true),
+                pageZoomPercent = item.optInt("pageZoomPercent", 100).coerceIn(50, 200),
                 customCss = item.optString("customCss", ""),
                 customJs = item.optString("customJs", ""),
                 sortOrder = item.optInt("sortOrder", 0),

@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "GeckoAsApp Site Tweaks",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Applies the per-web-app CSS and JavaScript configured inside GeckoAsApp.",
   "browser_specific_settings": {
     "gecko": {

@@ -35,6 +35,7 @@ data class WebAppEntity(
     val isFullscreen: Boolean = false,
     val keepScreenOn: Boolean = false,
     val allowExternalLinks: Boolean = true,
+    val pageZoomPercent: Int = 100,
     val customCss: String = "",
     val customJs: String = "",
     val sortOrder: Int = 0,

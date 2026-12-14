@@ -10,7 +10,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [ContainerEntity::class, WebAppEntity::class, ExtensionEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = false,
 )
 @TypeConverters(Converters::class)
@@ -70,6 +70,14 @@ abstract class AnyWebDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE `web_apps` ADD COLUMN `pageZoomPercent` INTEGER NOT NULL DEFAULT 100",
+                )
+            }
+        }
+
         @Volatile
         private var instance: AnyWebDatabase? = null
 
@@ -79,7 +87,7 @@ abstract class AnyWebDatabase : RoomDatabase() {
                 AnyWebDatabase::class.java,
                 DB_NAME,
             )
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .build()
                 .also { instance = it }
         }

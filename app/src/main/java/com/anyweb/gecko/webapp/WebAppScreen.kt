@@ -36,6 +36,8 @@ import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.OpenInBrowser
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Remove
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Smartphone
@@ -79,6 +81,7 @@ import com.anyweb.gecko.R
 import com.anyweb.gecko.data.db.ContainerEntity
 import com.anyweb.gecko.data.db.UserAgentMode
 import com.anyweb.gecko.data.db.WebAppEntity
+import com.anyweb.gecko.data.prefs.AppPreferences
 import com.anyweb.gecko.data.repo.WebAppRepository
 import com.anyweb.gecko.di.AppGraph
 import com.anyweb.gecko.engine.AddonActionBridge
@@ -116,9 +119,10 @@ fun WebAppScreen(app: WebAppEntity, container: ContainerEntity?) {
         (activity as? WebAppActivity)?.consumePendingSessionState()
     }
 
-    // Keep the injector pointed at the latest CSS/JS while this screen is alive.
-    LaunchedEffect(session, app.customCss, app.customJs) {
+    // Keep the injector pointed at the latest CSS/JS/zoom while this screen is alive.
+    LaunchedEffect(session, app.customCss, app.customJs, app.pageZoomPercent) {
         ExtensionManager.registerSession(session, app)
+        ExtensionManager.applyZoom(session, app.pageZoomPercent)
     }
 
     var pageTitle by remember { mutableStateOf(app.name) }
@@ -129,6 +133,10 @@ fun WebAppScreen(app: WebAppEntity, container: ContainerEntity?) {
     var htmlFullscreen by remember { mutableStateOf(false) }
     var chromeVisible by remember { mutableStateOf(false) }
     var userAgentMode by remember { mutableStateOf(app.userAgentMode) }
+    var pageZoomPercent by remember(app.id) { mutableIntStateOf(app.pageZoomPercent) }
+    LaunchedEffect(app.pageZoomPercent) {
+        pageZoomPercent = app.pageZoomPercent
+    }
     var crashed by remember { mutableStateOf(false) }
 
     var permissionPrompt by remember { mutableStateOf<PermissionPrompt?>(null) }
@@ -151,6 +159,17 @@ fun WebAppScreen(app: WebAppEntity, container: ContainerEntity?) {
     val allContainers by repository.containers.collectAsStateWithLifecycle(initialValue = emptyList())
     val addonController = remember(runtime, session) { SessionAddonController(runtime, session) }
     val addons by addonController.items.collectAsStateWithLifecycle()
+
+    val updateZoom: (Int) -> Unit = { target ->
+        val clamped = target.coerceIn(AppPreferences.MIN_ZOOM, AppPreferences.MAX_ZOOM)
+        if (clamped != pageZoomPercent) {
+            pageZoomPercent = clamped
+            ExtensionManager.applyZoom(session, clamped)
+            scope.launch {
+                repository.save(currentApp.copy(pageZoomPercent = clamped))
+            }
+        }
+    }
 
     val runFind: (String, Int) -> Unit = { query, flags ->
         if (query.isBlank()) {
@@ -613,6 +632,21 @@ fun WebAppScreen(app: WebAppEntity, container: ContainerEntity?) {
                     true
                 }
 
+                ctrl && (event.keyCode == KeyEvent.KEYCODE_EQUALS || event.keyCode == KeyEvent.KEYCODE_NUMPAD_ADD) -> {
+                    updateZoom(pageZoomPercent + AppPreferences.ZOOM_STEP)
+                    true
+                }
+
+                ctrl && (event.keyCode == KeyEvent.KEYCODE_MINUS || event.keyCode == KeyEvent.KEYCODE_NUMPAD_SUBTRACT) -> {
+                    updateZoom(pageZoomPercent - AppPreferences.ZOOM_STEP)
+                    true
+                }
+
+                ctrl && (event.keyCode == KeyEvent.KEYCODE_0 || event.keyCode == KeyEvent.KEYCODE_NUMPAD_0) -> {
+                    updateZoom(100)
+                    true
+                }
+
                 event.keyCode == KeyEvent.KEYCODE_F11 ||
                     (ctrl && shift && event.keyCode == KeyEvent.KEYCODE_F) -> {
                     if (!crashed) chromeVisible = !chromeVisible
@@ -799,6 +833,26 @@ fun WebAppScreen(app: WebAppEntity, container: ContainerEntity?) {
                         },
                         contentDescription = stringResource(R.string.webapp_switch_ua),
                     )
+                }
+                IconButton(
+                    onClick = { updateZoom(pageZoomPercent - AppPreferences.ZOOM_STEP) },
+                    enabled = pageZoomPercent > AppPreferences.MIN_ZOOM,
+                ) {
+                    Icon(Icons.Rounded.Remove, contentDescription = stringResource(R.string.webapp_zoom_out))
+                }
+                TextButton(
+                    onClick = { updateZoom(100) },
+                ) {
+                    Text(
+                        text = "$pageZoomPercent%",
+                        style = MaterialTheme.typography.labelLarge,
+                    )
+                }
+                IconButton(
+                    onClick = { updateZoom(pageZoomPercent + AppPreferences.ZOOM_STEP) },
+                    enabled = pageZoomPercent < AppPreferences.MAX_ZOOM,
+                ) {
+                    Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.webapp_zoom_in))
                 }
                 if (addons.isNotEmpty()) {
                     IconButton(onClick = { addonsSheetVisible = true }) {

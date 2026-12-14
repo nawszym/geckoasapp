@@ -66,6 +66,7 @@
     <string name="editor_ua_mobile">Mobile</string>
     <string name="editor_ua_custom">Custom</string>
     <string name="editor_ua_custom_label">Custom user agent</string>
+    <string name="editor_page_zoom_label">Page zoom</string>
     <string name="editor_isolated_title">Isolated storage</string>
     <string name="editor_isolated_subtitle">Give this app its own cookies instead of sharing the container</string>
     <string name="editor_external_title">Open other sites in apps</string>
@@ -90,6 +91,7 @@
     <string name="manage_dynamic_colors_title">Dynamic colors</string>
     <string name="manage_dynamic_colors_subtitle">Match your wallpaper palette (Material You)</string>
     <string name="manage_default_ua_label">Default user agent for new apps</string>
+    <string name="manage_default_zoom_label">Default page zoom for new apps</string>
     <string name="manage_default_external_title">Open external links in apps</string>
     <string name="manage_default_external_subtitle">Default setting for newly created web apps</string>
     <string name="manage_section_containers">Containers</string>
@@ -156,6 +158,9 @@
     <string name="webapp_hide_toolbar">Hide toolbar</string>
     <string name="webapp_show_toolbar">Show toolbar</string>
     <string name="webapp_switch_ua">Switch user agent</string>
+    <string name="webapp_zoom_out">Zoom out</string>
+    <string name="webapp_zoom_in">Zoom in</string>
+    <string name="webapp_zoom_reset">Reset zoom to 100%</string>
     <string name="webapp_find_in_page">Find in page</string>
     <string name="webapp_find_prev">Previous match</string>
     <string name="webapp_find_next">Next match</string>
