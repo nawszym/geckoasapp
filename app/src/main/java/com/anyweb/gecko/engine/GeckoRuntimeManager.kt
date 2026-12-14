@@ -26,12 +26,22 @@ object GeckoRuntimeManager {
         val settings = GeckoRuntimeSettings.Builder()
             .javaScriptEnabled(true)
             .webFontsEnabled(true)
+            .extensionsProcessEnabled(true)
+            .extensionsWebAPIEnabled(true)
+            .consoleOutput(BuildConfig.DEBUG)
             .remoteDebuggingEnabled(BuildConfig.DEBUG)
             .aboutConfigEnabled(BuildConfig.DEBUG)
             .build()
 
         return GeckoRuntime.create(appContext, settings).also { runtime ->
             AddonManager.ensurePromptDelegate(runtime)
+            runtime.webExtensionController.setExtensionProcessDelegate(
+                object : org.mozilla.geckoview.WebExtensionController.ExtensionProcessDelegate {
+                    override fun onDisabledProcessSpawning() {
+                        runtime.webExtensionController.enableExtensionProcessSpawning()
+                    }
+                },
+            )
         }
     }
 

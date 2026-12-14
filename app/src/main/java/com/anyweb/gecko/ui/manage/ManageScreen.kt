@@ -123,6 +123,7 @@ fun ManageScreen(
     val addons by viewModel.addons.collectAsStateWithLifecycle()
     val pendingBackupAddons by viewModel.pendingBackupAddons.collectAsStateWithLifecycle()
     var amoDialogVisible by remember { mutableStateOf(false) }
+    var installingAddon by remember { mutableStateOf(false) }
     var uninstallTarget by remember { mutableStateOf<AddonManager.Entry?>(null) }
     var optionsAddon by remember { mutableStateOf<AddonManager.Entry?>(null) }
     val installRequest = AddonPrompts.request
@@ -166,7 +167,9 @@ fun ManageScreen(
     ) { uri ->
         if (uri != null) {
             val name = displayNameOf(context, uri)
+            installingAddon = true
             viewModel.installAddon(uri, name) { error ->
+                installingAddon = false
                 Toast.makeText(
                     context,
                     error ?: context.getString(R.string.manage_addon_installed),
@@ -461,6 +464,7 @@ fun ManageScreen(
                                         ),
                                     )
                                 },
+                                enabled = !installingAddon,
                                 modifier = Modifier.weight(1f),
                             ) {
                                 Icon(Icons.Rounded.FileUpload, contentDescription = null)
@@ -469,12 +473,17 @@ fun ManageScreen(
                             }
                             FilledTonalButton(
                                 onClick = { amoDialogVisible = true },
+                                enabled = !installingAddon,
                                 modifier = Modifier.weight(1f),
                             ) {
                                 Icon(Icons.Rounded.Add, contentDescription = null)
                                 Spacer(modifier = Modifier.size(8.dp))
                                 Text(stringResource(R.string.manage_addons_from_amo))
                             }
+                        }
+                        if (installingAddon) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                         }
                     }
                 }
@@ -518,7 +527,9 @@ fun ManageScreen(
                             TextButton(
                                 onClick = {
                                     val url = ext.sourceUri ?: return@TextButton
+                                    installingAddon = true
                                     viewModel.installAddonFromUrl(url) { error ->
+                                        installingAddon = false
                                         Toast.makeText(
                                             context,
                                             error ?: context.getString(R.string.manage_addon_installed),
@@ -526,6 +537,7 @@ fun ManageScreen(
                                         ).show()
                                     }
                                 },
+                                enabled = !installingAddon,
                             ) {
                                 Text(stringResource(R.string.action_install))
                             }
@@ -651,7 +663,9 @@ fun ManageScreen(
             onDismiss = { amoDialogVisible = false },
             onInstall = { url ->
                 amoDialogVisible = false
+                installingAddon = true
                 viewModel.installAddonFromUrl(url) { error ->
+                    installingAddon = false
                     Toast.makeText(
                         context,
                         error ?: context.getString(R.string.manage_addon_installed),

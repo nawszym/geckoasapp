@@ -118,14 +118,21 @@ class ManageViewModel(application: Application) : AndroidViewModel(application) 
             onResult(getApplication<Application>().getString(R.string.manage_addon_invalid_url))
             return
         }
-        AddonManager.installFromUrl(runtime, trimmed) { extension ->
-            if (extension == null) {
+        viewModelScope.launch {
+            val resolvedUrl = AddonManager.resolveInstallUrl(trimmed)
+            if (resolvedUrl == null) {
                 onResult(getApplication<Application>().getString(R.string.manage_addon_install_url_error))
-            } else {
-                rememberAddon(extension, trimmed)
-                onResult(null)
+                return@launch
             }
-            refreshAddons()
+            AddonManager.installFromUrl(runtime, resolvedUrl) { extension ->
+                if (extension == null) {
+                    onResult(getApplication<Application>().getString(R.string.manage_addon_install_url_error))
+                } else {
+                    rememberAddon(extension, trimmed)
+                    onResult(null)
+                }
+                refreshAddons()
+            }
         }
     }
 
