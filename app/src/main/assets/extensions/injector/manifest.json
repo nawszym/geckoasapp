@@ -1,0 +1,21 @@
+{
+  "manifest_version": 2,
+  "name": "GeckoAsApp Site Tweaks",
+  "version": "1.0.4",
+  "description": "Applies the per-web-app CSS and JavaScript configured inside GeckoAsApp.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "injector@anyweb.gecko",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": ["nativeMessaging", "geckoViewAddons", "nativeMessagingFromContent"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "run_at": "document_end",
+      "all_frames": false,
+      "js": ["content.js"]
+    }
+  ]
+}

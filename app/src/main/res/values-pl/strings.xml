@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GeckoAsApp</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Anuluj</string>
+    <string name="action_delete">Usuń</string>
+    <string name="action_save">Zapisz</string>
+    <string name="action_create">Utwórz</string>
+    <string name="action_edit">Edytuj</string>
+    <string name="action_close">Zamknij</string>
+    <string name="action_ok">OK</string>
+    <string name="action_continue">Kontynuuj</string>
+    <string name="action_allow">Zezwól</string>
+    <string name="action_block">Blokuj</string>
+    <string name="action_back">Wstecz</string>
+    <string name="action_forward">Dalej</string>
+    <string name="action_reload">Odśwież</string>
+    <string name="action_clear">Wyczyść</string>
+    <string name="action_install">Zainstaluj</string>
+    <string name="action_remove">Usuń</string>
+    <string name="action_add">Dodaj</string>
+    <string name="action_dismiss">Odrzuć</string>
+    <string name="action_more_options">Więcej opcji</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_no_apps">Brak web-apek</string>
+    <string name="dashboard_one_app">1 web-apka</string>
+    <string name="dashboard_many_apps">%1$d web-apek</string>
+    <string name="dashboard_search_placeholder">Szukaj web-apek</string>
+    <string name="dashboard_clear_search">Wyczyść wyszukiwanie</string>
+    <string name="dashboard_sort_apps">Sortuj web-apki</string>
+    <string name="dashboard_sort_default">Domyślna kolejność</string>
+    <string name="dashboard_sort_recent">Ostatnio używane</string>
+    <string name="dashboard_sort_name">Nazwa (A–Z)</string>
+    <string name="dashboard_settings_desc">Ustawienia, kontenery i kopia zapasowa</string>
+    <string name="dashboard_filter_all">Wszystkie</string>
+    <string name="dashboard_new_app">Nowa web-apka</string>
+    <string name="dashboard_add_app">Dodaj web-apkę</string>
+    <string name="dashboard_add_to_home">Dodaj do ekranu głównego</string>
+    <string name="dashboard_pin_unsupported">Ten launcher nie obsługuje przypinania skrótów</string>
+    <string name="dashboard_empty_filtered_title">Brak pasujących wyników</string>
+    <string name="dashboard_empty_filtered_body">Spróbuj innej nazwy, adresu URL lub kontenera.</string>
+    <string name="dashboard_empty_body">Dowolna strona może działać jak natywna aplikacja — z własną ikoną, kontenerem i skrótem na ekranie głównym.</string>
+    <string name="dashboard_delete_title">Usunąć %1$s?</string>
+    <string name="dashboard_delete_isolated_body">Web-apka oraz jej odizolowane pliki cookie i logowania zostaną usunięte.</string>
+    <string name="dashboard_delete_shared_body">Web-apka zostanie usunięta. Pliki cookie i logowania kontenera zostaną zachowane.</string>
+    <string name="shortcut_disabled_removed">Ta web-apka została usunięta z GeckoAsApp</string>
+
+    <!-- WebApp Editor -->
+    <string name="editor_new_title">Nowa web-apka</string>
+    <string name="editor_edit_title">Edytuj web-apkę</string>
+    <string name="editor_pick_icon">Wybierz ikonę</string>
+    <string name="editor_fetch_icon_desc">Pobierz ikonę ze strony</string>
+    <string name="editor_remove_icon_desc">Usuń własną ikonę</string>
+    <string name="editor_icon_load_failed">Nie udało się wczytać obrazu</string>
+    <string name="editor_icon_not_found">Nie znaleziono ikony strony</string>
+    <string name="editor_name_label">Nazwa</string>
+    <string name="editor_name_error">Podaj nazwę web-apki</string>
+    <string name="editor_url_label">Adres startowy (URL)</string>
+    <string name="editor_url_error">Podaj poprawny adres http(s)</string>
+    <string name="editor_container_label">Kontener</string>
+    <string name="editor_container_hint">Pliki cookie, logowania i dane stron są współdzielone przez wszystkie web-apki w jednym kontenerze.</string>
+    <string name="editor_ua_label">User-Agent</string>
+    <string name="editor_ua_desktop">Desktop</string>
+    <string name="editor_ua_mobile">Mobile</string>
+    <string name="editor_ua_custom">Własny</string>
+    <string name="editor_ua_custom_label">Własny User-Agent</string>
+    <string name="editor_isolated_title">Izolowane dane</string>
+    <string name="editor_isolated_subtitle">Osobne pliki cookie dla tej aplikacji zamiast współdzielenia kontenera</string>
+    <string name="editor_external_title">Otwieraj inne strony w aplikacjach</string>
+    <string name="editor_external_subtitle">Linki do innych serwisów otwierają się w odpowiedniej aplikacji, a następnie w przeglądarce. Wyłącz, aby wszystko zostawało w GeckoAsApp.</string>
+    <string name="editor_immersive_title">Tryb pełnoekranowy</string>
+    <string name="editor_immersive_subtitle">Ukryj systemowy pasek stanu i pasek nawigacji</string>
+    <string name="editor_keep_screen_title">Nie wygaszaj ekranu</string>
+    <string name="editor_keep_screen_subtitle">Zapobiegaj wygaszaniu wyświetlacza, gdy aplikacja jest otwarta</string>
+    <string name="editor_custom_css_label">Własny CSS</string>
+    <string name="editor_custom_js_label">Własny JavaScript</string>
+    <string name="editor_tweaks_hint">Wstrzykiwane przez wbudowane rozszerzenie GeckoAsApp po załadowaniu strony.</string>
+    <string name="editor_create_button">Utwórz web-apkę</string>
+    <string name="editor_save_button">Zapisz zmiany</string>
+
+    <!-- Manage / Settings -->
+    <string name="manage_title">Ustawienia i dane</string>
+    <string name="manage_section_appearance">Wygląd i ustawienia domyślne</string>
+    <string name="manage_theme_label">Motyw</string>
+    <string name="manage_theme_system">Systemowy</string>
+    <string name="manage_theme_light">Jasny</string>
+    <string name="manage_theme_dark">Ciemny</string>
+    <string name="manage_dynamic_colors_title">Dynamiczne kolory</string>
+    <string name="manage_dynamic_colors_subtitle">Dopasuj paletę do tapety (Material You)</string>
+    <string name="manage_default_ua_label">Domyślny User-Agent dla nowych apek</string>
+    <string name="manage_default_external_title">Otwieraj linki zewnętrzne w aplikacjach</string>
+    <string name="manage_default_external_subtitle">Domyślne ustawienie dla nowo tworzonych web-apek</string>
+    <string name="manage_section_containers">Kontenery</string>
+    <string name="manage_containers_desc">Pliki cookie, logowania i dane stron są współdzielone przez web-apki w tym samym kontenerze. Stwórz osobny kontener dla każdej tożsamości.</string>
+    <string name="manage_new_container">Nowy kontener</string>
+    <string name="manage_edit_container">Edytuj kontener</string>
+    <string name="manage_container_options">Opcje kontenera</string>
+    <string name="manage_container_rename">Zmień nazwę i kolor</string>
+    <string name="manage_container_clear_data">Wyczyść dane stron</string>
+    <string name="manage_container_clear_title">Wyczyścić dane dla %1$s?</string>
+    <string name="manage_container_clear_body">Pliki cookie, logowania i pamięć podręczna w tym kontenerze zostaną usunięte. Twoje web-apki pozostaną nietknięte.</string>
+    <string name="manage_container_cleared">Dane stron zostały wyczyszczone</string>
+    <string name="manage_container_delete_empty">Kontener oraz jego dane stron zostaną usunięte.</string>
+    <string name="manage_container_delete_non_empty">%1$d web-apek zostanie przeniesionych do innego kontenera, a dane tego kontenera zostaną wyczyszczone.</string>
+    <string name="manage_container_deleted">Kontener usunięty</string>
+    <string name="manage_container_last_error">Nie można usunąć ostatniego kontenera</string>
+    <string name="manage_container_name_error">Podaj nazwę kontenera</string>
+    <string name="manage_container_color_label">Kolor</string>
+    <string name="manage_container_private_title">Prywatny</string>
+    <string name="manage_container_private_subtitle">Strony w tym kontenerze nie zachowują historii ani plików cookie po zamknięciu</string>
+    <string name="manage_container_one_app">1 web-apka</string>
+    <string name="manage_container_many_apps">%1$d web-apek</string>
+    <string name="manage_container_private_suffix"> · prywatny</string>
+
+    <!-- Backup -->
+    <string name="manage_section_backup">Kopia zapasowa</string>
+    <string name="manage_backup_desc">Wyeksportuj wszystkie web-apki, kontenery i rozszerzenia do jednego pliku JSON lub przywróć wcześniejszą kopię.</string>
+    <string name="manage_backup_export">Utwórz kopię</string>
+    <string name="manage_backup_import">Przywróć</string>
+    <string name="manage_backup_saved">Kopia zapasowa zapisana</string>
+    <string name="manage_backup_write_error">Nie udało się zapisać kopii zapasowej</string>
+    <string name="manage_backup_restored">Przywrócono %1$d web-apek i %2$d kontenerów</string>
+    <string name="manage_backup_invalid">Ten plik nie jest poprawną kopią GeckoAsApp</string>
+
+    <!-- Add-ons -->
+    <string name="manage_section_addons">Dodatki</string>
+    <string name="manage_addons_desc">Rozszerzenia działają w każdej web-apce. Zainstaluj podpisany plik .xpi lub dodaj rozszerzenie prosto z addons.mozilla.org.</string>
+    <string name="manage_addons_install_file">Zainstaluj z pliku</string>
+    <string name="manage_addons_from_amo">Z AMO</string>
+    <string name="manage_addons_from_backup">Z kopii zapasowej (kliknij, aby zainstalować)</string>
+    <string name="manage_addons_empty">Nie zainstalowano jeszcze żadnych dodatków.</string>
+    <string name="manage_addon_installed">Dodatek zainstalowany</string>
+    <string name="manage_addon_removed">Dodatek usunięty</string>
+    <string name="manage_addon_remove_failed">Nie udało się usunąć dodatku</string>
+    <string name="manage_addon_remove_title">Usunąć %1$s?</string>
+    <string name="manage_addon_remove_body">Dodatek oraz jego ustawienia zostaną usunięte z tego urządzenia.</string>
+    <string name="manage_addon_settings">Ustawienia dodatku</string>
+    <string name="manage_addon_close_settings">Zamknij ustawienia</string>
+    <string name="manage_addon_remove_desc">Usuń dodatek</string>
+    <string name="manage_addon_perm_title">Dodać %1$s?</string>
+    <string name="manage_addon_perm_body">Ten dodatek prosi o dostęp do:</string>
+    <string name="manage_addon_perm_none">Brak specjalnych uprawnień</string>
+    <string name="manage_addon_perm_more">…oraz %1$d innych witryn</string>
+    <string name="manage_amo_title">Zainstaluj z addons.mozilla.org</string>
+    <string name="manage_amo_body">Otwórz stronę dodatku w przeglądarce, skopiuj jej adres i wklej poniżej.</string>
+    <string name="manage_amo_label">Adres dodatku</string>
+    <string name="manage_addon_read_error">Nie można odczytać wybranego pliku</string>
+    <string name="manage_addon_invalid_file">Ten plik nie jest poprawnym dodatkiem</string>
+    <string name="manage_addon_invalid_url">Podaj poprawny adres http(s)</string>
+    <string name="manage_addon_install_url_error">Nie udało się zainstalować dodatku</string>
+
+    <!-- WebApp runtime -->
+    <string name="webapp_missing">Ta web-apka już nie istnieje.</string>
+    <string name="webapp_hide_toolbar">Ukryj pasek narzędzi</string>
+    <string name="webapp_show_toolbar">Pokaż pasek narzędzi</string>
+    <string name="webapp_switch_ua">Zmień User-Agent</string>
+    <string name="webapp_find_in_page">Znajdź na stronie</string>
+    <string name="webapp_find_prev">Poprzednie wystąpienie</string>
+    <string name="webapp_find_next">Następne wystąpienie</string>
+    <string name="webapp_find_close">Zamknij wyszukiwanie</string>
+    <string name="webapp_copy_link">Kopiuj link</string>
+    <string name="webapp_link_copied">Skopiowano link</string>
+    <string name="webapp_share_link">Udostępnij link</string>
+    <string name="webapp_open_in_browser">Otwórz w przeglądarce</string>
+    <string name="webapp_edit_app">Edytuj web-apkę</string>
+    <string name="webapp_saved_reload_tweaks">Zapisano — odśwież, aby zastosować CSS/JS</string>
+    <string name="webapp_crashed_title">Strona uległa awarii</string>
+    <string name="webapp_crashed_body">Proces strony został niespodziewanie zatrzymany. Odśwież, aby uruchomić ponownie — dane Twojego kontenera są bezpieczne.</string>
+    <string name="webapp_popup_default_title">Okno wyskakujące</string>
+    <string name="webapp_popup_close">Zamknij okno</string>
+    <string name="webapp_popup_addon_subtitle">Dodatek</string>
+    <string name="webapp_download_saved">Zapisano %1$s w Pobranych</string>
+    <string name="webapp_download_failed">Nie udało się zapisać pliku</string>
+    <string name="webapp_perm_allow_title">Zezwolić witrynie %1$s?</string>
+    <string name="webapp_perm_this_site">tej witrynie</string>
+    <string name="webapp_perm_wants_use">Ta witryna chce użyć: %1$s.</string>
+    <string name="webapp_perm_media_wants_use">Ta witryna chce uzyskać dostęp do: %1$s.</string>
+    <string name="webapp_perm_camera">aparatu</string>
+    <string name="webapp_perm_microphone">mikrofonu</string>
+    <string name="webapp_perm_camera_and_mic">aparatu i mikrofonu</string>
+    <string name="webapp_perm_media_devices">urządzeń multimedialnych</string>
+    <string name="webapp_perm_location">Twojej lokalizacji</string>
+    <string name="webapp_perm_notifications">wysyłania powiadomień</string>
+    <string name="webapp_perm_persistent_storage">zapisywania danych na urządzeniu</string>
+    <string name="webapp_perm_drm">odtwarzania chronionych treści</string>
+    <string name="webapp_perm_storage_access">dostępu do pamięci witryny</string>
+    <string name="webapp_perm_local_device">dostępu do urządzeń lokalnych</string>
+    <string name="webapp_perm_local_network">dostępu do sieci lokalnej</string>
+    <string name="webapp_perm_xr">funkcji rozszerzonej rzeczywistości (XR)</string>
+    <string name="webapp_perm_extra">dodatkowego uprawnienia</string>
+
+    <!-- JS Prompts -->
+    <string name="prompt_leave_title">Opuścić tę stronę?</string>
+    <string name="prompt_leave_body">Wprowadzone zmiany mogą nie zostać zapisane.</string>
+    <string name="prompt_leave_action">Opuść</string>
+    <string name="prompt_repost_title">Potwierdź ponowne wysłanie formularza</string>
+    <string name="prompt_repost_body">Ta strona prosi o potwierdzenie ponownego wysłania wcześniej przesłanych danych.</string>
+    <string name="prompt_repost_action">Wyślij ponownie</string>
+    <string name="prompt_auth_default_body">Ta witryna wymaga podania nazwy użytkownika i hasła.</string>
+    <string name="prompt_username">Nazwa użytkownika</string>
+    <string name="prompt_password">Hasło</string>
+
+    <!-- External Link Router -->
+    <string name="link_cannot_open">Nie można otworzyć tego linku</string>
+    <string name="link_no_app">Brak aplikacji obsługującej ten link</string>
+    <string name="link_open_with">Otwórz link za pomocą</string>
+</resources>

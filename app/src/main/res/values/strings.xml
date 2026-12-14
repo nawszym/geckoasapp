@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GeckoAsApp</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_save">Save</string>
+    <string name="action_create">Create</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_close">Close</string>
+    <string name="action_ok">OK</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_block">Block</string>
+    <string name="action_back">Back</string>
+    <string name="action_forward">Forward</string>
+    <string name="action_reload">Reload</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_install">Install</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_add">Add</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="action_more_options">More options</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_no_apps">No web apps yet</string>
+    <string name="dashboard_one_app">1 web app</string>
+    <string name="dashboard_many_apps">%1$d web apps</string>
+    <string name="dashboard_search_placeholder">Search web apps</string>
+    <string name="dashboard_clear_search">Clear search</string>
+    <string name="dashboard_sort_apps">Sort web apps</string>
+    <string name="dashboard_sort_default">Default order</string>
+    <string name="dashboard_sort_recent">Recently used</string>
+    <string name="dashboard_sort_name">Name (A–Z)</string>
+    <string name="dashboard_settings_desc">Settings, containers and backup</string>
+    <string name="dashboard_filter_all">All</string>
+    <string name="dashboard_new_app">New web app</string>
+    <string name="dashboard_add_app">Add web app</string>
+    <string name="dashboard_add_to_home">Add to home screen</string>
+    <string name="dashboard_pin_unsupported">This launcher does not support pinned shortcuts</string>
+    <string name="dashboard_empty_filtered_title">Nothing matches that filter</string>
+    <string name="dashboard_empty_filtered_body">Try a different name, URL or container.</string>
+    <string name="dashboard_empty_body">Any site becomes a native-feeling app, with its own icon, container and home screen shortcut.</string>
+    <string name="dashboard_delete_title">Delete %1$s?</string>
+    <string name="dashboard_delete_isolated_body">The web app and its isolated cookies and logins will be removed.</string>
+    <string name="dashboard_delete_shared_body">The web app is removed. Its container cookies and logins are kept.</string>
+    <string name="shortcut_disabled_removed">This web app was removed from GeckoAsApp</string>
+
+    <!-- WebApp Editor -->
+    <string name="editor_new_title">New web app</string>
+    <string name="editor_edit_title">Edit web app</string>
+    <string name="editor_pick_icon">Pick icon</string>
+    <string name="editor_fetch_icon_desc">Fetch icon from site</string>
+    <string name="editor_remove_icon_desc">Remove custom icon</string>
+    <string name="editor_icon_load_failed">Could not load that image</string>
+    <string name="editor_icon_not_found">No site icon found</string>
+    <string name="editor_name_label">Name</string>
+    <string name="editor_name_error">Give this web app a name</string>
+    <string name="editor_url_label">Start URL</string>
+    <string name="editor_url_error">Enter a valid http(s) address</string>
+    <string name="editor_container_label">Container</string>
+    <string name="editor_container_hint">Cookies, logins and storage are shared by every web app in a container.</string>
+    <string name="editor_ua_label">User agent</string>
+    <string name="editor_ua_desktop">Desktop</string>
+    <string name="editor_ua_mobile">Mobile</string>
+    <string name="editor_ua_custom">Custom</string>
+    <string name="editor_ua_custom_label">Custom user agent</string>
+    <string name="editor_isolated_title">Isolated storage</string>
+    <string name="editor_isolated_subtitle">Give this app its own cookies instead of sharing the container</string>
+    <string name="editor_external_title">Open other sites in apps</string>
+    <string name="editor_external_subtitle">Links to other sites open in the matching installed app, then your browser. Turn off to keep every page inside GeckoAsApp.</string>
+    <string name="editor_immersive_title">Immersive mode</string>
+    <string name="editor_immersive_subtitle">Hide system status and navigation bars while open</string>
+    <string name="editor_keep_screen_title">Keep screen on</string>
+    <string name="editor_keep_screen_subtitle">Prevent the display from turning off while open</string>
+    <string name="editor_custom_css_label">Custom CSS</string>
+    <string name="editor_custom_js_label">Custom JavaScript</string>
+    <string name="editor_tweaks_hint">Applied by the GeckoAsApp injector extension after each page load.</string>
+    <string name="editor_create_button">Create web app</string>
+    <string name="editor_save_button">Save changes</string>
+
+    <!-- Manage / Settings -->
+    <string name="manage_title">Settings &amp; data</string>
+    <string name="manage_section_appearance">Appearance &amp; defaults</string>
+    <string name="manage_theme_label">Theme</string>
+    <string name="manage_theme_system">System</string>
+    <string name="manage_theme_light">Light</string>
+    <string name="manage_theme_dark">Dark</string>
+    <string name="manage_dynamic_colors_title">Dynamic colors</string>
+    <string name="manage_dynamic_colors_subtitle">Match your wallpaper palette (Material You)</string>
+    <string name="manage_default_ua_label">Default user agent for new apps</string>
+    <string name="manage_default_external_title">Open external links in apps</string>
+    <string name="manage_default_external_subtitle">Default setting for newly created web apps</string>
+    <string name="manage_section_containers">Containers</string>
+    <string name="manage_containers_desc">Cookies, logins and site storage are shared by every web app in the same container. Give each identity its own container.</string>
+    <string name="manage_new_container">New container</string>
+    <string name="manage_edit_container">Edit container</string>
+    <string name="manage_container_options">Container options</string>
+    <string name="manage_container_rename">Rename and color</string>
+    <string name="manage_container_clear_data">Clear site data</string>
+    <string name="manage_container_clear_title">Clear data for %1$s?</string>
+    <string name="manage_container_clear_body">Cookies, logins and cached site storage in this container will be removed. Your web apps stay intact.</string>
+    <string name="manage_container_cleared">Site data cleared</string>
+    <string name="manage_container_delete_empty">The container and its site data will be removed.</string>
+    <string name="manage_container_delete_non_empty">%1$d web app(s) will be moved to another container and this container\'s site data will be cleared.</string>
+    <string name="manage_container_deleted">Container deleted</string>
+    <string name="manage_container_last_error">The last container cannot be deleted</string>
+    <string name="manage_container_name_error">Give this container a name</string>
+    <string name="manage_container_color_label">Color</string>
+    <string name="manage_container_private_title">Private</string>
+    <string name="manage_container_private_subtitle">Sites in this container keep no history or cookies after closing</string>
+    <string name="manage_container_one_app">1 web app</string>
+    <string name="manage_container_many_apps">%1$d web apps</string>
+    <string name="manage_container_private_suffix"> · private</string>
+
+    <!-- Backup -->
+    <string name="manage_section_backup">Backup</string>
+    <string name="manage_backup_desc">Export every web app, container and extension into one JSON file, or restore a previous backup.</string>
+    <string name="manage_backup_export">Back up</string>
+    <string name="manage_backup_import">Restore</string>
+    <string name="manage_backup_saved">Backup saved</string>
+    <string name="manage_backup_write_error">Could not write the backup</string>
+    <string name="manage_backup_restored">Restored %1$d web apps and %2$d containers</string>
+    <string name="manage_backup_invalid">That file is not a valid GeckoAsApp backup</string>
+
+    <!-- Add-ons -->
+    <string name="manage_section_addons">Add-ons</string>
+    <string name="manage_addons_desc">Extensions run inside every web app. Install a signed .xpi file or add one straight from addons.mozilla.org.</string>
+    <string name="manage_addons_install_file">Install file</string>
+    <string name="manage_addons_from_amo">From AMO</string>
+    <string name="manage_addons_from_backup">From backup (tap to reinstall)</string>
+    <string name="manage_addons_empty">No add-ons installed yet.</string>
+    <string name="manage_addon_installed">Add-on installed</string>
+    <string name="manage_addon_removed">Add-on removed</string>
+    <string name="manage_addon_remove_failed">Could not remove the add-on</string>
+    <string name="manage_addon_remove_title">Remove %1$s?</string>
+    <string name="manage_addon_remove_body">The add-on and its settings will be removed from this device.</string>
+    <string name="manage_addon_settings">Add-on settings</string>
+    <string name="manage_addon_close_settings">Close settings</string>
+    <string name="manage_addon_remove_desc">Remove add-on</string>
+    <string name="manage_addon_perm_title">Add %1$s?</string>
+    <string name="manage_addon_perm_body">This add-on wants access to:</string>
+    <string name="manage_addon_perm_none">No special permissions</string>
+    <string name="manage_addon_perm_more">…and %1$d more sites</string>
+    <string name="manage_amo_title">Install from addons.mozilla.org</string>
+    <string name="manage_amo_body">Open the add-on page in a browser, copy its address, and paste it here.</string>
+    <string name="manage_amo_label">Add-on address</string>
+    <string name="manage_addon_read_error">Cannot read the selected file</string>
+    <string name="manage_addon_invalid_file">This file is not a valid add-on</string>
+    <string name="manage_addon_invalid_url">Enter an http(s) address</string>
+    <string name="manage_addon_install_url_error">Could not install that add-on</string>
+
+    <!-- WebApp runtime -->
+    <string name="webapp_missing">This web app no longer exists.</string>
+    <string name="webapp_hide_toolbar">Hide toolbar</string>
+    <string name="webapp_show_toolbar">Show toolbar</string>
+    <string name="webapp_switch_ua">Switch user agent</string>
+    <string name="webapp_find_in_page">Find in page</string>
+    <string name="webapp_find_prev">Previous match</string>
+    <string name="webapp_find_next">Next match</string>
+    <string name="webapp_find_close">Close find bar</string>
+    <string name="webapp_copy_link">Copy link</string>
+    <string name="webapp_link_copied">Link copied</string>
+    <string name="webapp_share_link">Share link</string>
+    <string name="webapp_open_in_browser">Open in browser</string>
+    <string name="webapp_edit_app">Edit web app</string>
+    <string name="webapp_saved_reload_tweaks">Saved — reload to apply CSS/JS</string>
+    <string name="webapp_crashed_title">This page crashed</string>
+    <string name="webapp_crashed_body">The web content process stopped unexpectedly. Reload to start the page again; your container data is untouched.</string>
+    <string name="webapp_popup_default_title">Popup</string>
+    <string name="webapp_popup_close">Close popup</string>
+    <string name="webapp_popup_addon_subtitle">Add-on</string>
+    <string name="webapp_download_saved">Saved %1$s to Downloads</string>
+    <string name="webapp_download_failed">The download could not be saved</string>
+    <string name="webapp_perm_allow_title">Allow %1$s?</string>
+    <string name="webapp_perm_this_site">this site</string>
+    <string name="webapp_perm_wants_use">This site wants to use %1$s.</string>
+    <string name="webapp_perm_media_wants_use">This site wants to use your %1$s.</string>
+    <string name="webapp_perm_camera">camera</string>
+    <string name="webapp_perm_microphone">microphone</string>
+    <string name="webapp_perm_camera_and_mic">camera and microphone</string>
+    <string name="webapp_perm_media_devices">media devices</string>
+    <string name="webapp_perm_location">your location</string>
+    <string name="webapp_perm_notifications">send notifications</string>
+    <string name="webapp_perm_persistent_storage">store data on this device</string>
+    <string name="webapp_perm_drm">play protected media</string>
+    <string name="webapp_perm_storage_access">access site storage</string>
+    <string name="webapp_perm_local_device">access local devices</string>
+    <string name="webapp_perm_local_network">access the local network</string>
+    <string name="webapp_perm_xr">use extended reality features</string>
+    <string name="webapp_perm_extra">an extra permission</string>
+
+    <!-- JS Prompts -->
+    <string name="prompt_leave_title">Leave this page?</string>
+    <string name="prompt_leave_body">Changes you made may not be saved.</string>
+    <string name="prompt_leave_action">Leave</string>
+    <string name="prompt_repost_title">Confirm form resubmission</string>
+    <string name="prompt_repost_body">This page is asking you to confirm that you want to resend data that was previously submitted.</string>
+    <string name="prompt_repost_action">Resend</string>
+    <string name="prompt_auth_default_body">This site is requesting a username and password.</string>
+    <string name="prompt_username">Username</string>
+    <string name="prompt_password">Password</string>
+
+    <!-- External Link Router -->
+    <string name="link_cannot_open">This link cannot be opened</string>
+    <string name="link_no_app">No app can open this link</string>
+    <string name="link_open_with">Open link with</string>
+</resources>
