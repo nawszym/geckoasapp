@@ -1,94 +1,140 @@
 <div align="center">
 
-<img src="docs/icon.png" alt="GeckoAsApp logo" width="128" />
+<img src="docs/icon.png" alt="GeckoAsApp icon" width="112" />
 
 # GeckoAsApp
 
-**Turn any website into a standalone Android app · Mozilla GeckoView · Containers · Firefox Add-ons · Zero GMS**
+**A URL goes in. An app comes out.**
 
-Run websites as independent, native-feeling Android apps with isolated cookie containers, full Firefox WebExtensions support, live page zoom, per-app CSS/JS injection, smart external link routing, and Material 3 Expressive UI — built on **Mozilla GeckoView** with **microG FIDO** instead of proprietary Google Play Services.
-
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
-[![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203%20Expressive-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
-[![GeckoView](https://img.shields.io/badge/Mozilla-GeckoView%20162-FF7139?logo=firefox&logoColor=white)](https://mozilla.github.io/geckoview/)
-[![Android](https://img.shields.io/badge/Android-12%2B%20(arm64--v8a)-3DDC84?logo=android&logoColor=white)](https://www.android.com/)
-[![GMS Free](https://img.shields.io/badge/Google%20Play%20Services-None%20(microG%20FIDO)-1F6F4A)](https://microg.org/)
+[Download the APK · v0.1.0](https://github.com/nawszym/geckoasapp/releases/tag/v0.1.0) &nbsp;·&nbsp; [Releases](https://github.com/nawszym/geckoasapp/releases) &nbsp;·&nbsp; [Build it](#build-it)
 
 </div>
 
 ---
 
-## What GeckoAsApp is
+GeckoAsApp turns a website into its own Android app: its own recents card, its own launcher icon, its own storage, and a full-screen window with no address bar in the way.
 
-Most Android web-app wrappers rely on the system Chrome WebView: no real add-ons, shared global cookies, and mobile-first quirks on tablets. **GeckoAsApp** uses **Mozilla GeckoView** as its rendering engine instead.
+The engine is **Mozilla GeckoView** — the same Gecko that ships in Firefox for Android. That one decision changes everything that follows. Sites get a real browser engine instead of a Chrome WebView, extensions are genuine Firefox `.xpi` add-ons, and cookies can be partitioned the way browsers actually partition them. No Google Play Services is bundled; the single FIDO dependency GeckoView asks for is swapped for microG's Apache-2.0 implementation.
 
-Every web app you create launches as its own document task in Android Recents with its own title, icon, and home screen shortcut. Toolbars stay hidden by default so sites actually feel like native apps, with a subtle button in the bottom-right corner whenever you need navigation, zoom, add-ons, or find-in-page.
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/03-dashboard-empty.png" width="225" alt="GeckoAsApp dashboard on first run" /><br /><sub>First run. An empty shelf.</sub></td>
+    <td align="center"><img src="screenshots/02-new-web-app.png" width="225" alt="New web app editor sheet" /><br /><sub>Everything about an app is set in one sheet.</sub></td>
+    <td align="center"><img src="screenshots/01-addons-amo.png" width="225" alt="Installing an add-on from addons.mozilla.org" /><br /><sub>Paste a Mozilla Add-ons link. That is the install.</sub></td>
+  </tr>
+</table>
 
-No proprietary Google Play Services library ships in the APK — GeckoView's FIDO2 client dependency is replaced with Apache-2.0 **microG FIDO**.
-
-## Highlights
+## The short version
 
 | | |
-|---|---|
-| **Containers & isolation** | Group web apps into color-coded containers (`GeckoSession` `contextId`) to share logins across related sites, give an individual app completely isolated storage, or create private containers. Site data can be cleared per container or automatically on removal. |
-| **Firefox add-ons (WebExtensions)** | Install signed `.xpi` files locally or paste any `addons.mozilla.org` listing URL (resolved automatically via the AMO v5 API). Configure add-on options directly from **Settings & data**, or trigger `browserAction` / `pageAction` popups and view live badges inside any web app. |
-| **App-first UI & live page zoom** | Top and bottom toolbars start hidden so content fills the screen. Scale any web app from **50% to 200%** (in 5% steps or quick presets) live without reloading via a native WebExtension port, remembered per app with a global default for new apps. |
-| **Smart external link routing** | Keeps OAuth/sign-in flows and same-service domains inside the app while routing external links to matching installed native apps (YouTube, Twitch, Reddit, Discord, Spotify, etc.) or your system browser. |
-| **Per-app CSS & JavaScript** | Inject custom CSS and JavaScript into any web app via the bundled `GeckoAsApp Site Tweaks` WebExtension, editable live without leaving the app. |
-| **Custom icons & shortcuts** | Automatically fetches and crops `apple-touch-icon`, `rel=icon`, `og:image`, or `favicon.ico` to 256 px PNGs, or lets you pick any image from your device. Pin apps to the home screen with automatic shortcut updates. |
-| **Self-contained JSON backup** | Export every container, web app (with icons inlined as base64), and add-on record into a single JSON file. Restoring on a new device also surfaces one-tap reinstall cards for add-ons from AMO. |
-| **Tablet-ready & localized** | Adaptive phone/tablet dashboard layout (`LazyVerticalStaggeredGrid`), container filtering, sorting (custom / recently used / A–Z), `ACTION_SEND` share target, Light/Dark/System themes with Material You dynamic colors, and full **English** and **Polish** localization. |
+| --- | --- |
+| **Engine** | GeckoView 162 (`geckoview-arm64-v8a`) |
+| **Interface** | Kotlin 2.4.20, Jetpack Compose (BOM 2026.12.00), Material 3 Expressive, Material You dynamic color |
+| **Runs on** | Android 12+ (API 31), `arm64-v8a` |
+| **Storage** | Room (schema v3) + DataStore; single-file JSON backups |
+| **Google inside** | None. `play-services-fido` is excluded and replaced by `org.microg.gms:play-services-fido` |
+| **Toolchain** | AGP 9.5.3, Gradle 9.8.2, JDK 17, compile/target SDK 37 |
+
+## What's inside
+
+### `01` Containers that actually separate
+
+Every web app belongs to a container, and each container maps to a Gecko `contextId`. Apps in the same container share logins and cookies; apps in different containers cannot see each other. Toggle **Isolated storage** on an app to give it a private jar of its own, or tick **Private** on a container so site data is never kept after closing. Containers have names and colors, can be cleared without touching the apps inside them, and the last one cannot be deleted by accident.
+
+### `02` Firefox add-ons, installed the lazy way
+
+Install a signed `.xpi` from local storage, or paste any `addons.mozilla.org` listing URL and let the AMO v5 resolver pull the right file. Installed add-ons expose their options right inside **Settings & data**; `browserAction` and `pageAction` popups open in a bottom sheet, and badges stay live. A bundled extension (**Site Tweaks**) is what powers per-app CSS/JS injection and live zoom, through a native port rather than page reloads.
+
+### `03` Per-app CSS, JavaScript, and zoom
+
+Each app has its own CSS and JS injected on every page load — theme fixes, element removals, small usability tweaks. Zoom is per-app from **50% to 200%** in 5% steps, applies instantly without reloading, and new apps inherit a global default from settings. The user agent is selectable per app too: Desktop, Mobile, or Custom.
+
+### `04` Links that know where they belong
+
+Same-service domains and OAuth/sign-in popups stay inside the app so logins do not break. Everything else can be handed to a matching native app (YouTube, Twitch, Reddit, Discord, Spotify, and whichever else claims the link) or to the system browser. External-link routing is a per-app switch with a default for new apps.
+
+### `05` Backups, shortcuts, and recovery
+
+**Back up** exports containers, web apps, icons (base64), and add-on records into one JSON file; **Restore** brings them back and offers one-tap AMO install cards for add-ons that are missing. Icons are fetched and cropped automatically from `apple-touch-icon`, `rel=icon`, `og:image`, or `favicon.ico` — or picked by hand — then pinned as home screen shortcuts with their own titles. If a tab dies or the process is killed, the app comes back to where you were instead of a blank page.
+
+### `06` The rest of the furniture
+
+Downloads with a proper save flow, fullscreen video, file pickers, camera/mic/geolocation prompts, find-in-page, light/dark/system themes, adaptive tablet dashboard with search and container filters, sorting (default, recently used, A–Z), `ACTION_SEND` share target, and English/Polish localization. Toolbars start hidden — a small button in the bottom-right corner brings them back when you need navigation, zoom, add-ons, or find.
 
 ## Keyboard shortcuts
 
-When using a physical keyboard inside a web app:
+Plug in a physical keyboard and the web app behaves like a desktop browser.
 
-| Shortcut | Action |
+| Keys | Action |
 | --- | --- |
-| `Ctrl + R` / `F5` | Reload (`Shift` to bypass cache) |
-| `Alt + ←` / `Ctrl + [` | Back |
-| `Alt + →` / `Ctrl + ]` | Forward |
-| `Ctrl + F` | Find in page |
-| `Ctrl + +` / `Ctrl + -` / `Ctrl + 0` | Zoom in / Zoom out / Reset zoom to 100% |
-| `F11` / `Ctrl + Shift + F` | Toggle top & bottom toolbars |
-| `Esc` | Close find bar / close popup / exit fullscreen / stop loading |
+| `Ctrl+R` / `F5` | Reload (`Shift` bypasses cache) |
+| `Alt+←` / `Ctrl+[` | Back |
+| `Alt+→` / `Ctrl+]` | Forward |
+| `Ctrl+F` | Find in page |
+| `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Zoom in / out / reset to 100% |
+| `F11` / `Ctrl+Shift+F` | Toggle top and bottom toolbars |
+| `Esc` | Close find bar / popup / exit fullscreen / stop loading |
 
-## Architecture
+## Install
 
-| Path | Responsibility |
-| --- | --- |
-| `app/src/main/java/com/anyweb/gecko/data/db/` | Room database (`AnyWebDatabase` v3 with migrations), entities (`ContainerEntity`, `WebAppEntity`, `ExtensionEntity`), DAOs |
-| `app/src/main/java/com/anyweb/gecko/data/prefs/` | `AppPreferences` backed by Jetpack DataStore (theme, Material You, default User-Agent, default zoom, dashboard sort) |
-| `app/src/main/java/com/anyweb/gecko/data/backup/` | `BackupManager` — single-file JSON export/import with base64 icons and orphan cleanup |
-| `app/src/main/java/com/anyweb/gecko/engine/` | `GeckoRuntimeManager`, `AddonManager` (AMO v5 resolver & install), `AddonActionController` (`ActionDelegate`/`TabDelegate`), `ExtensionManager` (bundled injector + live zoom port), `Downloader`, `ShortcutHelper` |
-| `app/src/main/java/com/anyweb/gecko/webapp/` | `WebAppActivity`, `WebAppScreen`, `GeckoPrompts` (Material 3 dialogs & document pickers), `AddonsBottomSheet`, `FindInPageBar` |
-| `app/src/main/java/com/anyweb/gecko/ui/` | `DashboardScreen` (adaptive grid, search, container filters, sorting), `WebAppEditorSheet`, `ManageScreen` (appearance, defaults, containers, backup, add-ons & embedded add-on options) |
-| `app/src/main/java/com/anyweb/gecko/util/` | `ExternalLinkRouter`, `IconFetcher`, `UrlNormalizer` |
-| `app/src/main/assets/extensions/injector/` | Bundled WebExtension for per-app CSS/JS injection and live CSS zoom |
+Grab [`app-release.apk`](https://github.com/nawszym/geckoasapp/releases/tag/v0.1.0) from the **v0.1.0** release and sideload it. It is signed, R8-minified, resource-shrunk, and built for `arm64-v8a` only. Android 12 or newer is required. Moving from a debug build to this release build changes the signing key, so Android will replace the app and clear its local data — export a backup first if you have apps worth keeping.
 
-## Requirements
+## Build it
 
-- **Android 12+** (`minSdk 31`), `arm64-v8a`
-- **JDK 17+** and **Android SDK** (set `sdk.dir` in `local.properties`)
-
-## Building & Testing
+You need JDK 17 and the Android SDK; point `local.properties` at the SDK (`sdk.dir=...`).
 
 ```bash
-# Run unit tests (JUnit 4 + Robolectric)
+# Unit tests (JUnit 4 + Robolectric)
 ./gradlew :app:testDebugUnitTest
 
-# Build and install Debug APK via ADB
+# Debug build, installed over ADB
 ./gradlew :app:installDebug
 
-# Build R8-minified Release APK signed with the debug keystore (for local testing)
+# Release build, signed with the debug key for local testing
 ./gradlew :app:assembleRelease -PuseDebugSigning
 ```
 
-For production release signing, create `keystore.properties` in the project root (gitignored):
+For a real release build, drop a gitignored `keystore.properties` in the project root:
 
 ```properties
-storeFile=path/to/release.jks
+storeFile=anyweb-release.jks
 storePassword=...
 keyAlias=...
 keyPassword=...
 ```
+
+`./gradlew :app:assembleRelease` then signs with that key. Neither the keystore nor the properties file belongs in version control — both are already ignored.
+
+## Where things live
+
+```text
+app/src/main/java/com/anyweb/gecko/
+├── data/
+│   ├── db/           Room v3: containers, web apps, extensions, DAOs, migrations
+│   ├── prefs/        DataStore: theme, dynamic color, default UA, default zoom, sort
+│   └── backup/       JSON export/import, base64 icons, orphan cleanup
+├── engine/
+│   ├── GeckoRuntimeManager.kt
+│   ├── AddonManager.kt           AMO v5 resolver, .xpi install, options
+│   ├── AddonActionController.kt  browserAction / pageAction popups, badges
+│   ├── ExtensionManager.kt       bundled Site Tweaks: CSS/JS injection, zoom port
+│   ├── Downloader.kt
+│   └── ShortcutHelper.kt
+├── webapp/           WebAppActivity, WebAppScreen, prompts, add-on sheet, find bar
+├── ui/               Dashboard, editor sheet, Settings & data, theme
+└── util/             ExternalLinkRouter, IconFetcher, UrlNormalizer
+app/src/main/assets/extensions/injector/   bundled WebExtension
+app/src/test/                              unit + Robolectric tests
+```
+
+## Known edges
+
+- **arm64-v8a only.** The bundled GeckoView artifact is arm64; x86 emulators are out.
+- **About 98 MB installed APK.** Most of it is `libxul.so`. Native libraries use legacy packaging so vendor firmware handles extraction predictably.
+- **No account sync.** Backups are local JSON files containing app definitions, containers, icons, and add-on records — not cookies.
+- **AMO links need network.** Local `.xpi` installs work offline; listing URLs are resolved online.
+- **v0.1.0 is the first tagged build.** Signed release APK is attached to the tag; keystore and credentials stay local.
+
+<div align="center">
+<sub>GeckoAsApp · <code>com.anyweb.gecko</code> · GeckoView is MPL-2.0 · microG FIDO is Apache-2.0</sub>
+</div>
